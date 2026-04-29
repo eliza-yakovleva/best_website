@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout – CalmTech</title>
+  <meta name="description" content="Secure checkout for CalmTech products. Simple single‑column form with clear labels, on‑blur validation, and a review step before placing the order." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Checkout‑specific layout – single column */
+    .checkout-container { max-width: 560px; margin: 0 auto; padding: var(--space-lg) var(--space-md); }
+    .form-group { margin-bottom: var(--space-md); }
+    .form-hint { font-size: 0.85rem; color: var(--clr-text-muted); margin-top: 0.15rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header (same as other pages) -->
+  <header class="site-header" role="banner">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <a class="nav-logo" href="index.html" aria-label="CalmTech home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="28" height="28"><path d="M2 22 L12 2 C12 2 22 12 12 22 C9 22 5 20 2 22Z"/><path d="M12 2 L12 22"/></svg>
+        CalmTech
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a></li>
+        <li><a href="product.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Product</span></a></li>
+        <li><a href="checkout.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/></svg><span>Cart</span></a></li>
+      </ul>
+      <button class="a11y-toggle-btn" id="a11y-toggle-btn" aria-expanded="false" aria-controls="a11y-panel" aria-label="Open accessibility settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span>Accessibility</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Accessibility panel (same as other pages) -->
+  <div class="a11y-backdrop" id="a11y-backdrop" aria-hidden="true"></div>
+  <aside class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="true" aria-label="Accessibility Settings" aria-hidden="true">
+    <button class="a11y-panel-close" id="a11y-panel-close" aria-label="Close accessibility settings">✕</button>
+    <h2>Accessibility Settings</h2>
+    <p style="font-size:0.9rem;color:var(--clr-text-muted);max-width:none;">Change these settings to make the site easier to use. Your choices are saved automatically.</p>
+    <div class="a11y-option">
+      <div class="a11y-option-info"><strong>Dark Mode</strong><span>Uses a dark background with light text.</span></div>
+      <label class="toggle-switch" aria-label="Toggle dark mode"><input type="checkbox" id="switch-dark" role="switch" /><span class="toggle-track"></span></label>
+    </div>
+    <div class="a11y-option">
+      <div class="a11y-option-info"><strong>High Contrast</strong><span>Makes colours stronger so text is easier to read.</span></div>
+      <label class="toggle-switch" aria-label="Toggle high contrast"><input type="checkbox" id="switch-hc" role="switch" /><span class="toggle-track"></span></label>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <section class="checkout-container" aria-labelledby="checkout-heading">
+      <h1 id="checkout-heading" class="mt-md mb-lg">Secure checkout</h1>
+
+      <!-- Form screen -->
+      <form id="checkout-form" class="form-screen">
+        <div class="form-group">
+          <label for="full-name" class="form-label">Full name <span class="required-mark">*</span></label>
+          <input type="text" id="full-name" class="form-input" required />
+          <div class="form-hint">First and last name (e.g., "Jane Smith").</div>
+          <div class="form-error" id="error-full-name"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Email address <span class="required-mark">*</span></label>
+          <input type="email" id="email" class="form-input" required />
+          <div class="form-hint">We'll send your receipt here.</div>
+          <div class="form-error" id="error-email"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="address" class="form-label">Street address <span class="required-mark">*</span></label>
+          <input type="text" id="address" class="form-input" required />
+          <div class="form-hint">Number and street name.</div>
+          <div class="form-error" id="error-address"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="city" class="form-label">City <span class="required-mark">*</span></label>
+          <input type="text" id="city" class="form-input" required />
+          <div class="form-hint"></div>
+          <div class="form-error" id="error-city"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="postcode" class="form-label">Postcode <span class="required-mark">*</span></label>
+          <input type="text" id="postcode" class="form-input" required />
+          <div class="form-hint"></div>
+          <div class="form-error" id="error-postcode"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="country" class="form-label">Country <span class="required-mark">*</span></label>
+          <select id="country" class="form-select" required>
+            <option value="" disabled selected>Select your country</option>
+            <option>United Kingdom</option>
+            <option>United States</option>
+            <option>Canada</option>
+            <option>Australia</option>
+            <option>Other</option>
+          </select>
+          <div class="form-error" id="error-country"></div>
+        </div>
+
+        <hr class="mt-lg mb-lg" />
+
+        <div class="form-group">
+          <label for="card-number" class="form-label">Card number <span class="required-mark">*</span></label>
+          <input type="text" id="card-number" class="form-input" maxlength="19" placeholder="1234 5678 9012 3456" required />
+          <div class="form-hint">16 digits, numbers only.</div>
+          <div class="form-error" id="error-card-number"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="expiry" class="form-label">Expiry date <span class="required-mark">*</span></label>
+          <input type="text" id="expiry" class="form-input" maxlength="5" placeholder="MM/YY" required />
+          <div class="form-hint">Format: MM/YY (e.g., "08/27").</div>
+          <div class="form-error" id="error-expiry"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="cvv" class="form-label">Security code (CVV) <span class="required-mark">*</span></label>
+          <input type="text" id="cvv" class="form-input" maxlength="4" placeholder="123" required />
+          <div class="form-hint">3 or 4 digits on the back of the card.</div>
+          <div class="form-error" id="error-cvv"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="cardholder" class="form-label">Cardholder name <span class="required-mark">*</span></label>
+          <input type="text" id="cardholder" class="form-input" required />
+          <div class="form-hint">Name as it appears on the card.</div>
+          <div class="form-error" id="error-cardholder"></div>
+        </div>
+
+        <div class="form-group mt-lg">
+          <button type="button" class="btn btn-primary" id="review-order-btn">Review order</button>
+        </div>
+      </form>
+
+      <!-- Order summary screen (hidden initially) -->
+      <section id="order-summary-screen" class="form-screen" hidden aria-labelledby="summary-heading">
+        <h2 id="summary-heading" class="mb-sm">Review your order</h2>
+        <p class="mb-sm">Check the details below before placing your order.</p>
+        <div class="mb-md">
+          <strong>Name:</strong> <span id="summary-name"></span><br />
+          <strong>Email:</strong> <span id="summary-email"></span><br />
+          <strong>Address:</strong> <span id="summary-address"></span><br />
+          <strong>Card:</strong> <span id="summary-card"></span>
+        </div>
+        <div class="form-group">
+          <button type="button" class="btn btn-secondary" id="edit-order-btn">Edit order</button>
+          <button type="button" class="btn btn-primary" id="place-order-btn">Place order</button>
+        </div>
+      </section>
+
+      <!-- Success screen (hidden initially) -->
+      <section id="success-screen" class="form-screen" hidden aria-labelledby="success-heading">
+        <h2 id="success-heading" class="mb-sm">Thank you!</h2>
+        <p>Your order has been placed. A confirmation email has been sent.</p>
+        <a href="index.html" class="btn btn-primary mt-sm">Return to home</a>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p>© 2026 CalmTech. All rights reserved.</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a> · <a href="product.html">Product</a> · <a href="checkout.html">Cart</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

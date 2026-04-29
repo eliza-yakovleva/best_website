@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalmSound Pro Headphones – CalmTech</title>
+  <meta name="description" content="CalmSound Pro noise-cancelling headphones. Simple, clear description. No jargon. 30-hour battery, comfortable fit, wireless." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .product-layout { display: grid; grid-template-columns: 380px 1fr; gap: var(--space-lg); align-items: start; margin-top: var(--space-lg); }
+    .product-img-wrap { position: sticky; top: calc(70px + var(--space-md)); border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--clr-border); }
+    .product-img-wrap img { width: 100%; height: 360px; object-fit: cover; display: block; }
+    .product-badge { display: inline-block; background: var(--clr-success-bg); color: var(--clr-success); border: 1px solid var(--clr-success); border-radius: 99px; padding: 0.25rem 0.85rem; font-size: 0.85rem; font-weight: 700; margin-bottom: var(--space-sm); }
+    .product-title { font-size: clamp(1.5rem, 3.5vw, 2rem); margin-bottom: var(--space-xs); }
+    .product-price-large { font-size: 2rem; font-weight: 700; color: var(--clr-primary-dk); margin-bottom: var(--space-xs); }
+    .product-price-note { font-size: 0.9rem; color: var(--clr-text-muted); margin-bottom: var(--space-md); }
+    .product-cta { display: flex; flex-direction: column; gap: var(--space-sm); margin-top: var(--space-md); }
+    .product-cta .btn { width: 100%; justify-content: center; }
+    .product-section { margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 2px solid var(--clr-border); }
+    .product-section h2 { border-bottom: none; padding-bottom: 0; font-size: 1.2rem; margin-bottom: var(--space-sm); }
+    .spec-list { list-style: none; padding: 0; margin: 0; }
+    .spec-list li { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid var(--clr-border); font-size: 0.95rem; }
+    .spec-list li:last-child { border-bottom: none; }
+    .spec-label { font-weight: 700; min-width: 140px; color: var(--clr-text-muted); flex-shrink: 0; }
+    .in-box-list { padding-left: 1.5rem; }
+    .in-box-list li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .rating-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: var(--space-xs); }
+    .stars { color: var(--clr-primary); font-size: 1.2rem; letter-spacing: 2px; }
+    .rating-count { font-size: 0.9rem; color: var(--clr-text-muted); }
+    .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--clr-text-muted); margin-bottom: var(--space-md); flex-wrap: wrap; }
+    .breadcrumb a { color: var(--clr-text-muted); }
+    .breadcrumb a:hover { color: var(--clr-primary); }
+    .breadcrumb-sep { color: var(--clr-border); }
+    .guarantee-box { background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius-md); padding: var(--space-md); margin-top: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm); }
+    .guarantee-row { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; }
+    .guarantee-row svg { width: 20px; height: 20px; color: var(--clr-primary); flex-shrink: 0; }
+    @media (max-width: 750px) {
+      .product-layout { grid-template-columns: 1fr; }
+      .product-img-wrap { position: static; }
+      .product-img-wrap img { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <a class="nav-logo" href="index.html" aria-label="CalmTech home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="28" height="28"><path d="M2 22 L12 2 C12 2 22 12 12 22 C9 22 5 20 2 22Z"/><path d="M12 2 L12 22"/></svg>
+        CalmTech
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></a></li>
+        <li><a href="product.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Product</span></a></li>
+        <li><a href="checkout.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/></svg><span>Cart</span></a></li>
+      </ul>
+      <button class="a11y-toggle-btn" id="a11y-toggle-btn" aria-expanded="false" aria-controls="a11y-panel" aria-label="Open accessibility settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="18" height="18"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span>Accessibility</span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="a11y-backdrop" id="a11y-backdrop" aria-hidden="true"></div>
+  <aside class="a11y-panel" id="a11y-panel" role="dialog" aria-modal="true" aria-label="Accessibility Settings" aria-hidden="true">
+    <button class="a11y-panel-close" id="a11y-panel-close" aria-label="Close accessibility settings">✕</button>
+    <h2>Accessibility Settings</h2>
+    <p style="font-size:0.9rem;color:var(--clr-text-muted);max-width:none;">Change these settings to make the site easier to use. Your choices are saved automatically.</p>
+    <div class="a11y-option">
+      <div class="a11y-option-info"><strong>Dark Mode</strong><span>Uses a dark background with light text.</span></div>
+      <label class="toggle-switch" aria-label="Toggle dark mode"><input type="checkbox" id="switch-dark" role="switch" /><span class="toggle-track"></span></label>
+    </div>
+    <div class="a11y-option">
+      <div class="a11y-option-info"><strong>High Contrast</strong><span>Makes colours stronger so text is easier to read.</span></div>
+      <label class="toggle-switch" aria-label="Toggle high contrast"><input type="checkbox" id="switch-hc" role="switch" /><span class="toggle-track"></span></label>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <div class="container">
+
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep" aria-hidden="true">›</span>
+        <span aria-current="page">CalmSound Pro Headphones</span>
+      </nav>
+
+      <!-- Product layout -->
+      <div class="product-layout">
+
+        <!-- Left: image -->
+        <div class="product-img-wrap">
+          <img src="product.png" alt="Sage green noise-cancelling wireless headphones resting on an off-white surface with soft natural light." width="380" height="360" />
+        </div>
+
+        <!-- Right: details -->
+        <div class="product-details">
+          <span class="product-badge">In Stock</span>
+          <h1 class="product-title" id="product-title">CalmSound Pro Headphones</h1>
+
+          <div class="rating-row" aria-label="Rating: 4.8 out of 5. 312 reviews.">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span class="rating-count">4.8 (312 reviews)</span>
+          </div>
+
+          <p class="product-price-large">£149.00</p>
+          <p class="product-price-note">Price includes VAT. Free delivery. No hidden fees.</p>
+
+          <!-- Plain-language description – B1 level, short sentences, active voice -->
+          <section class="product-section" aria-labelledby="desc-heading">
+            <h2 id="desc-heading">What this product does</h2>
+            <p>
+              These headphones block out sound around you. You can use them on a bus, in a café, or at home.
+              They work with or without music playing.
+            </p>
+            <p>
+              They connect to your phone or computer without a cable. The connection uses Bluetooth.
+              They are easy to set up. Most people connect them in under one minute.
+            </p>
+            <p>
+              The ear cushions are soft. They do not squeeze your head. You can wear them for many hours without discomfort.
+              The headband adjusts to fit different head sizes.
+            </p>
+            <p>
+              The battery lasts 30 hours. When the battery is empty, you charge them with a USB-C cable.
+              A full charge takes two hours.
+            </p>
+          </section>
+
+          <!-- Who this is for -->
+          <section class="product-section" aria-labelledby="for-heading">
+            <h2 id="for-heading">Who these headphones are good for</h2>
+            <ul>
+              <li>People who find background noise distracting or overwhelming.</li>
+              <li>People who work from home and need to focus.</li>
+              <li>People who travel by public transport.</li>
+              <li>People who want to listen to music or podcasts without disturbing others.</li>
+            </ul>
+          </section>
+
+          <!-- CTA buttons -->
+          <div class="product-cta">
+            <a href="checkout.html" class="btn btn-primary" id="buy-now-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 001.99 1.61h9.72a2 2 0 001.99-1.61L23 6H6"/></svg>
+              Buy Now – £149.00
+            </a>
+            <a href="index.html" class="btn btn-ghost">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              Go Back to Home
+            </a>
+          </div>
+
+          <!-- Guarantees -->
+          <div class="guarantee-box" aria-label="Guarantees and policies">
+            <div class="guarantee-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>30-day free returns. No questions asked.</span>
+            </div>
+            <div class="guarantee-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              <span>Secure payment. We accept Visa, Mastercard, and Amex.</span>
+            </div>
+            <div class="guarantee-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Free delivery. You get an exact date before you pay.</span>
+            </div>
+            <div class="guarantee-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.6 6.59l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              <span>Need help? Call us: 0800 123 456. Mon–Fri, 9am–5pm.</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Technical specs -->
+      <section class="product-section" aria-labelledby="specs-heading" style="max-width:700px;">
+        <h2 id="specs-heading">Technical details</h2>
+        <p>These are the exact numbers and facts about the product. They are listed clearly below.</p>
+        <ul class="spec-list" role="list">
+          <li><span class="spec-label">Battery life</span><span>30 hours of use on one full charge.</span></li>
+          <li><span class="spec-label">Charge time</span><span>2 hours to charge fully using a USB-C cable.</span></li>
+          <li><span class="spec-label">Connection</span><span>Bluetooth 5.3. Works up to 10 metres away from your device.</span></li>
+          <li><span class="spec-label">Noise cancelling</span><span>Active noise cancellation (ANC). Can be turned on or off.</span></li>
+          <li><span class="spec-label">Weight</span><span>250 grams. This is lighter than most headphones in this price range.</span></li>
+          <li><span class="spec-label">Colours</span><span>Sage Green, Slate Grey, Off-White.</span></li>
+          <li><span class="spec-label">Foldable</span><span>Yes. They fold flat to fit in a bag or case.</span></li>
+          <li><span class="spec-label">Microphone</span><span>Built-in. Good for phone calls and video meetings.</span></li>
+          <li><span class="spec-label">Warranty</span><span>2 years. We will repair or replace them if they stop working.</span></li>
+        </ul>
+      </section>
+
+      <!-- What is in the box -->
+      <section class="product-section" aria-labelledby="inbox-heading" style="max-width:700px; margin-bottom: var(--space-xl);">
+        <h2 id="inbox-heading">What is in the box</h2>
+        <p>When your order arrives, you will find these items inside:</p>
+        <ul class="in-box-list">
+          <li>1 × CalmSound Pro Headphones</li>
+          <li>1 × USB-C charging cable (1 metre)</li>
+          <li>1 × 3.5mm audio cable (for wired use)</li>
+          <li>1 × Carrying case (hard shell, protects the headphones)</li>
+          <li>1 × Quick start guide (clear pictures and simple steps)</li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p>© 2026 CalmTech. All rights reserved.</p>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a> · <a href="product.html">Product</a> · <a href="checkout.html">Cart</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
